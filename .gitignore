@@ -1,0 +1,49 @@
+# Dependências, build e cobertura
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs e temporários
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.base64-staging
+
+# IDE e sistema operacional
+.vscode/
+.idea/
+.vs/
+*.suo
+*.iml
+.DS_Store
+Thumbs.db
+
+# Ambientes locais
+*.local
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+
+# Credenciais e chaves locais
+.aws/
+secrets/
+.netrc
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Documentação interna e engenharia de contexto
+/docs/
+/AGENTS.md
