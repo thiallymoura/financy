@@ -1,0 +1,79 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider     = "postgresql"
+  relationMode = "foreignKeys"
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+
+  @@map("transaction_type")
+}
+
+model User {
+  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName     String        @map("full_name")
+  email        String        @unique(map: "users_email_key")
+  passwordHash String        @map("password_hash")
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  sessions     Session[]
+  categories   Category[]
+  transactions Transaction[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "sessions_user_id_fkey")
+
+  @@index([userId], map: "sessions_user_id_idx")
+  @@map("sessions")
+}
+
+model Category {
+  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String        @map("user_id") @db.Uuid
+  title        String
+  description  String?
+  icon         String
+  color        String
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "categories_user_id_fkey")
+  transactions Transaction[]
+
+  @@unique([id, userId], map: "categories_id_user_id_key")
+  @@index([userId], map: "categories_user_id_idx")
+  @@map("categories")
+}
+
+model Transaction {
+  id          String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String          @map("user_id") @db.Uuid
+  categoryId  String          @map("category_id") @db.Uuid
+  description String
+  type        TransactionType
+  amount      Decimal         @db.Decimal(15, 2)
+  date        DateTime        @map("occurred_on") @db.Date
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user        User            @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "transactions_user_id_fkey")
+  category    Category        @relation(fields: [categoryId, userId], references: [id, userId], onDelete: Restrict, onUpdate: Restrict, map: "transactions_category_owner_fkey")
+
+  @@index([userId, date(sort: Desc), id(sort: Desc)], map: "transactions_user_date_id_idx")
+  @@index([userId, categoryId, date(sort: Desc), id(sort: Desc)], map: "transactions_user_category_date_id_idx")
+  @@index([userId, type, date(sort: Desc), id(sort: Desc)], map: "transactions_user_type_date_id_idx")
+  @@map("transactions")
+}

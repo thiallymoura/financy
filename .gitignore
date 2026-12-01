@@ -47,3 +47,7 @@ service-account*.json
 # Documentação interna e engenharia de contexto
 /docs/
 /AGENTS.md
+/backend/AGENTS.md
+
+# Saída gerada do Prisma Client
+/backend/src/generated/prisma/
