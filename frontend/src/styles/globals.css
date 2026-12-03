@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+
+:root {
+  --brand-dark: #124b2b;
+  --brand-base: #1f6f43;
+  --gray-800: #111827;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --gray-400: #9ca3af;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --gray-100: #f8f9fa;
+  --white: #ffffff;
+  --black: #000000;
+  --danger: #ef4444;
+  --success: #19ad70;
+  --category-green-dark: #15803d;
+  --category-green-base: #16a34a;
+  --category-green-light: #e0fae9;
+  --category-blue-dark: #1d4ed8;
+  --category-blue-base: #2563eb;
+  --category-blue-light: #dbeafe;
+  --category-purple-dark: #7e22ce;
+  --category-purple-base: #9333ea;
+  --category-purple-light: #f3e8ff;
+  --category-pink-dark: #be185d;
+  --category-pink-base: #db2777;
+  --category-pink-light: #fce7f3;
+  --category-red-dark: #b91c1c;
+  --category-red-base: #dc2626;
+  --category-red-light: #fee2e2;
+  --category-orange-dark: #c2410c;
+  --category-orange-base: #ea580c;
+  --category-orange-light: #ffedd5;
+  --category-yellow-dark: #a16207;
+  --category-yellow-base: #ca8a04;
+  --category-yellow-light: #f7f3ca;
+
+  --background: var(--gray-100);
+  --foreground: var(--gray-800);
+  --card: var(--white);
+  --card-foreground: var(--gray-800);
+  --popover: var(--white);
+  --popover-foreground: var(--gray-800);
+  --muted: var(--gray-100);
+  --muted-foreground: var(--gray-600);
+  --border: var(--gray-200);
+  --input: var(--gray-500);
+  --placeholder: var(--gray-500);
+  --primary: var(--brand-base);
+  --primary-hover: var(--brand-dark);
+  --primary-foreground: var(--white);
+  --secondary: var(--white);
+  --secondary-hover: var(--gray-200);
+  --secondary-foreground: var(--gray-700);
+  --ring: var(--brand-base);
+  --destructive: var(--category-red-dark);
+  --positive: var(--category-green-dark);
+  --category-yellow-text: color-mix(
+    in srgb,
+    var(--category-yellow-dark) 90%,
+    var(--black)
+  );
+  --dialog-overlay: color-mix(in srgb, var(--black) 20%, transparent);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-base: var(--brand-base);
+  --color-gray-800: var(--gray-800);
+  --color-gray-700: var(--gray-700);
+  --color-gray-600: var(--gray-600);
+  --color-gray-500: var(--gray-500);
+  --color-gray-400: var(--gray-400);
+  --color-gray-300: var(--gray-300);
+  --color-gray-200: var(--gray-200);
+  --color-gray-100: var(--gray-100);
+  --color-white: var(--white);
+  --color-black: var(--black);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-category-green-dark: var(--category-green-dark);
+  --color-category-green-base: var(--category-green-base);
+  --color-category-green-light: var(--category-green-light);
+  --color-category-blue-dark: var(--category-blue-dark);
+  --color-category-blue-base: var(--category-blue-base);
+  --color-category-blue-light: var(--category-blue-light);
+  --color-category-purple-dark: var(--category-purple-dark);
+  --color-category-purple-base: var(--category-purple-base);
+  --color-category-purple-light: var(--category-purple-light);
+  --color-category-pink-dark: var(--category-pink-dark);
+  --color-category-pink-base: var(--category-pink-base);
+  --color-category-pink-light: var(--category-pink-light);
+  --color-category-red-dark: var(--category-red-dark);
+  --color-category-red-base: var(--category-red-base);
+  --color-category-red-light: var(--category-red-light);
+  --color-category-orange-dark: var(--category-orange-dark);
+  --color-category-orange-base: var(--category-orange-base);
+  --color-category-orange-light: var(--category-orange-light);
+  --color-category-yellow-dark: var(--category-yellow-dark);
+  --color-category-yellow-base: var(--category-yellow-base);
+  --color-category-yellow-light: var(--category-yellow-light);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-placeholder: var(--placeholder);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-positive: var(--positive);
+  --color-category-yellow-text: var(--category-yellow-text);
+  --color-dialog-overlay: var(--dialog-overlay);
+  --radius-control: 0.5rem;
+  --radius-surface: 0.75rem;
+  --spacing-control: 3rem;
+  --spacing-control-sm: 2.25rem;
+  --spacing-icon-control: 2rem;
+  --container-dialog: 28rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.5rem;
+  --text-card-title: 1.25rem;
+  --text-card-title--line-height: 1.75rem;
+  --text-page-title: 1.5rem;
+  --text-page-title--line-height: 2rem;
+  --text-amount: 1.75rem;
+  --text-amount--line-height: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  :where(
+    a[href],
+    button,
+    select,
+    [role='button'],
+    [role='option'],
+    label[data-choice],
+    input:is(
+      [type='checkbox'],
+      [type='radio'],
+      [type='button'],
+      [type='submit'],
+      [type='reset']
+    )
+  ) {
+    cursor: pointer;
+  }
+
+  :where(
+    input:not([type]),
+    input:is(
+      [type='text'],
+      [type='search'],
+      [type='email'],
+      [type='password'],
+      [type='tel'],
+      [type='url'],
+      [type='number'],
+      [type='date']
+    ),
+    textarea
+  ) {
+    cursor: text;
+  }
+
+  input[type='date']:enabled::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+
+  :where(
+    button,
+    input,
+    select,
+    textarea,
+    a,
+    [role='button'],
+    [role='option']
+  ):where(:disabled, [aria-disabled='true'], [data-disabled]),
+  :where(
+    label[data-choice]:has(:disabled),
+    :has(> [role='checkbox']:disabled) > label[data-choice]
+  ) {
+    cursor: not-allowed;
+  }
+}
